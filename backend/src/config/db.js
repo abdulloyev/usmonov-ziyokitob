@@ -20,7 +20,7 @@ export async function connectDB() {
     const opts = {
       bufferCommands: false,
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 15000,
     };
 
     cached.promise = mongoose.connect(config.mongodbUri, opts).then((mongooseInstance) => {
