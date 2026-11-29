@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Subtle Uzbek ornamental geometric motif */
+.pattern-uzbek {
+  background-color: transparent;
+  background-image: radial-gradient(rgba(184, 104, 61, 0.12) 1px, transparent 1px),
+                    radial-gradient(rgba(110, 19, 30, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.dark .pattern-uzbek {
+  background-image: radial-gradient(rgba(200, 125, 85, 0.15) 1px, transparent 1px),
+                    radial-gradient(rgba(197, 48, 48, 0.1) 1px, transparent 1px);
+}
+
+.pattern-border {
+  border-image: linear-gradient(to right, #6E131E, #C87D55, #152438) 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C87D55;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9C5029;
+}
+
+/* Thermal & Standard Print Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print, header, nav, footer, .sidebar, button:not(.print-include) {
+    display: none !important;
+  }
+  .print-area {
+    display: block !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .print-full {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 10mm !important;
+    box-shadow: none !important;
+  }
+}
